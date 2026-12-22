@@ -1,0 +1,7 @@
+{"hora":"08:02","computador":"RECEPCAO","usuario":"ana","tipo":"login_ok","origem":"rede interna","legitimo":true}
+{"hora":"08:40","computador":"SERVIDOR","usuario":"admin","tipo":"login_falhou","origem":"203.0.113.50","vezes":240,"legitimo":false}
+{"hora":"08:47","computador":"SERVIDOR","usuario":"admin","tipo":"login_ok","origem":"203.0.113.50","legitimo":false}
+{"hora":"08:51","computador":"SERVIDOR","usuario":"admin","tipo":"arquivos_alterados","vezes":1800,"legitimo":false}
+{"hora":"09:10","computador":"CONTABIL","usuario":"bruno","tipo":"arquivos_alterados","vezes":2100,"nota":"fechamento do mês","legitimo":true}
+{"hora":"09:30","computador":"VENDAS","usuario":"carla","tipo":"login_falhou","origem":"rede interna","vezes":4,"legitimo":true}
+{"hora":"10:05","computador":"VENDAS","usuario":"carla","tipo":"conexao_nova","origem":"198.51.100.7","legitimo":false}

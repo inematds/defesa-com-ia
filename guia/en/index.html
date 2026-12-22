@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Defense — Which security tool is right for your business?</title>
+<meta name="description" content="See what each cybersecurity tool can do, where its limits are, and which one to start with before you install anything or pay.">
+<meta property="og:title" content="AI Defense: Which tool is right for you?">
+<meta property="og:description" content="What each tool can do and where its limits are. Free at inema.club.">
+<meta property="og:image" content="https://inematds.github.io/defesa-com-ia/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/defesa-com-ia/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/defesa-com-ia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/defesa-com-ia/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  /* mapa "O que gasta IA" (#custos, D40): no celular cada etapa vira um bloco, para a variável aparecer sem arrastar */
+  #custos .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0}
+  #custos code{overflow-wrap:anywhere}#custos table{width:100%;border-collapse:collapse}
+  @media(max-width:820px){#custos .tres-c{grid-template-columns:1fr}}
+  @media(max-width:540px){#custos table{min-width:0;display:block}#custos tbody,#custos thead{display:block}#custos tr:first-child{display:none}
+    #custos tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}#custos td{display:block;padding:1px 0;border:0}#custos td:first-child{font-family:Sora;font-weight:800}}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+/* só as cenas deste guia */
+.scan .nota{margin-top:12px;font:600 .85rem Inter,sans-serif;color:var(--txt)}
+.scan .veredito{margin-top:12px;font:800 1rem Sora,sans-serif;color:var(--amb-t)}
+.scan .ok{color:var(--ok)}.scan .no{color:var(--bad)}
+.questao .q-img{margin-top:20px;aspect-ratio:2/1}
+.scan i{font-style:normal}
+.questao .tres-c{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+@media(max-width:800px){.questao .tres-c{grid-template-columns:1fr}}
+.cn-wz .pcs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cn-wz .pcs i{padding:18px 8px;text-align:center;border:1px solid var(--dash);border-radius:10px;font:600 .88rem Sora,sans-serif}
+.cn-wz .pcs i.on{border-color:var(--ok)}.cn-wz .pcs i.al.on{border-color:var(--bad);color:var(--bad)}
+.cn-so .pilha{display:flex;flex-direction:column-reverse;gap:6px}
+.cn-so .pilha i{padding:12px;border-radius:8px;background:var(--card);border-left:4px solid var(--fill);font-size:.88rem}
+.cn-so .pilha i.pro{border:1px dashed var(--bad);color:var(--bad)}
+.cn-su .fx{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:8px;padding:12px 0;border-top:1px solid var(--line);font-size:.92rem}
+.cn-su .fx em{font:700 .9rem Sora,sans-serif;text-align:right}
+.cn-ze .diario{margin:0;padding:0 0 0 14px;list-style:none;border-left:2px solid var(--fill)}
+.cn-ze .diario li{padding:7px 0;font:500 .84rem 'JetBrains Mono',monospace}
+.cn-sh .trilho{display:flex;flex-direction:column;gap:18px}
+.cn-sh .trilho i{position:relative;align-self:flex-start;padding:9px 14px;border-radius:999px;border:1px solid var(--dash);font-size:.88rem}
+.cn-sh .trilho i:nth-child(2){margin-left:8%}.cn-sh .trilho i:nth-child(3){margin-left:16%}.cn-sh .trilho i:nth-child(4){margin-left:24%}
+.cn-sh .trilho i.hum.on{background:var(--fill);color:var(--tinta);font-weight:700}
+.cn-xs .conta p{margin:0;padding:9px 0;font-size:.95rem}.cn-xs .conta b{font:800 1.25rem Sora,sans-serif}
+.cn-xs .conta .tot{border-top:2px solid var(--fill)}.cn-xs .conta .tot b{font-size:1.7rem;color:var(--amb-t)}
+@media(max-width:700px){.questao .q-img{aspect-ratio:3/2}}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🛡️ AI Defense</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections"><a href="#jeitos">6 tools</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a></nav>
+  <span class="lang" aria-label="Language"><a href="../">PT</a><a class="on" aria-current="true" href="./">EN</a><a href="../es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">AI Defense</span> <span class="esp">Which security tool is right for your business?</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Every defense has limits.</span> <span class="l">See each tool’s limits.</span> <span class="l"><em>Choose before installing.</em></span></span>
+</h1>
+<p class="lead">You can protect your business with free tools and AI if you know each tool’s limits. This kit compares six options, from a paid platform to free tools. It helps you pick where to start and simulates an attack so you can see which decision is yours to make.</p>
+</div>
+<figure class="f2"><img alt="AI Defense banner. A glowing shield protects a server rack." height="788" src="../assets/banner-en.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copy the prompt and get started</a>
+<a class="btn ghost" href="#jeitos">See the 6 tools</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The kit is free. Your AI runs it and explains the results.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Each limit links to an official source checked on December 22, 2026.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>21 out of 21 kit tests pass.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Translucent shield over a server rack" height="733" src="../assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">In one sentence</p>
+<p class="frase"><strong>You want to protect your company’s computers without guessing what to buy or installing the wrong tool.</strong> This free kit gives you three things:</p>
+<ul class="tres-j">
+<li>a comparison: what six tools do, what hardware they need, and where they fall short;</li>
+<li>help choosing: tell the kit how big your company is, and it tells you where to start and what to skip for now;</li>
+<li>a simulation: a fictional attack that shows why the AI recommends an action and a person approves it.</li>
+</ul>
+<p class="mut">The kit helps you decide. On its own, it doesn’t monitor or protect anything.</p>
+<h2 style="margin-top:44px">What a SOC is and how AI changes it</h2>
+<p class="sub">A SOC, or security operations center, monitors a company’s computers and network and responds when something goes wrong. In the past, people read every alert. In a SOC with AI agents, the AI groups alerts, investigates them, and recommends what to do. That’s what paid platforms like Cortex XSIAM promise. You can set up some of those capabilities with free tools.</p>
+<p class="analogia"><b>Like in everyday life:</b> think of a building’s front desk. The camera shows what’s happening, the front desk attendant makes sense of it, and someone decides whether to lock the door. Each tool here plays one of those roles. A camera can’t lock the door on its own.</p>
+</div></div></section>
+
+
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Who it is for</p>
+<h2>It’s for you if…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Small business owner in the store office" class="quem-img" height="507" loading="lazy" src="../assets/quem-dono.jpg" width="760"/>
+<h3>You own a business without a security team</h3>
+<p>Someone offered you “AI-powered protection.” Before you sign up, you want to know what it does, how much it costs, and whether there’s a free option.</p>
+<p class="usa">Use the comparison</p></article>
+<article class="pub"><img alt="Company IT manager with a server rack in the background" class="quem-img" height="507" loading="lazy" src="../assets/quem-tecnico.jpg" width="760"/>
+<h3>You handle IT for your company</h3>
+<p>You have dozens of computers and only a few hours a week. You need to know which tool to try first and what can run on the computer you already have.</p>
+<p class="usa">Find the right tool</p></article>
+<article class="pub"><img alt="IT service provider working from home" class="quem-img" height="507" loading="lazy" src="../assets/quem-prestador.jpg" width="760"/>
+<h3>You want AI agents to act on their own</h3>
+<p>You already automate tasks, and you’re thinking about letting AI block computers on its own. First, see which computers it might block by mistake.</p>
+<p class="usa">Use the simulation</p></article>
+</div>
+</div></section>
+
+
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="AI-powered defense: what each tool does, where it stops, which one fits your needs, a simulated attack, human approval, and a free kit" height="788" loading="lazy" src="../assets/banner-grade-en.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">How it works</p>
+<h2>From the first alert to action in 4 steps</h2>
+<p class="sub">Both free and paid security tools follow these four steps. Who handles each step can vary.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>Monitor</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Logs activity on computers (Wazuh) and on the network (Suricata, Zeek, or Security Onion).</p></div>
+<p class="porque"><span>Why</span> You need a record of what happened to investigate it later.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>Understand</h3></header>
+<div class="quem"><span class="tag">The AI</span><p>Connects separate alerts to show what happened. First, several failed login attempts. Then a successful login, followed by changes to a large number of files.</p></div>
+<p class="porque"><span>Why</span> A single alert can be hard to interpret. The sequence reveals the attack.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>Approve</h3></header>
+<div class="quem"><span class="tag">You</span><p>Review the evidence and decide whether to approve an action that could interrupt someone’s work, such as isolating a computer.</p></div>
+<p class="porque"><span>Why</span> Closing the books at the end of the month can also change thousands of files. Someone who knows the business can tell the difference.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>Act</h3></header>
+<div class="quem"><span class="tag prog">The program</span><p>Blocks access, isolates a computer, or disables a user account. Wazuh can handle some of these actions, and Shuffle connects the tools.</p></div>
+<p class="porque"><span>Why</span> Once you approve the action, the program can carry it out faster than a person can.</p>
+</article>
+</div>
+</div></section>
+
+
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">The 6 tools</p>
+<h2>What each tool does and where it stops</h2>
+<p class="sub">These limits come from each project's documentation, which we reviewed on December 22, 2026. We didn't install the tools. The animations are made-up examples of what each one does.</p>
+<div class="jeitos-l">
+
+<article class="jeito-l">
+<div class="scan cn-wz" data-cena="6"><div class="ctl"><span>One server monitors the computers</span><button data-btn="" type="button">Pause</button></div>
+<div class="pcs"><i data-at="1">Front desk</i><i data-at="2">Sales</i><i data-at="3">Accounting</i><i class="al" data-at="4">Server</i></div>
+<p class="nota no" data-at="5">Server: 240 incorrect passwords at 08:40</p>
+<p class="veredito" data-at="6">An alert appears on the dashboard. The tool can't see the surrounding network.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Free 1</p>
+<h3>Wazuh</h3>
+<p class="bom">Monitors what happens inside computers and servers.</p>
+<p>A small program on each computer reports incorrect passwords, changed files, and known security flaws to the central server. It can also block a connection or disable a user account. It's open source. Version 5.0 came out on December 15, 2026.</p>
+<p class="analogia"><b>Where it stops:</b> The central server runs only on Linux. Windows computers can be monitored. One server handles up to 100 computers. If you use version 4, you need to install version 5 separately and migrate. AI isn't built in.</p>
+<ul class="chips"><li>up to 25 computers: 8 GB of memory</li><li>120 GB of disk space</li><li>good first step</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan cn-so" data-cena="5"><div class="ctl"><span>Several tools in one place</span><button data-btn="" type="button">Pause</button></div>
+<div class="pilha"><i data-at="1">Suricata: known attacks</i><i data-at="2">Zeek: network log</i><i data-at="3">Case dashboard</i><i class="pro" data-at="4">AI assistant: paid version only</i></div>
+<p class="veredito" data-at="5">You need 24 GB of memory to get started.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Free 2</p>
+<h3>Security Onion</h3>
+<p class="bom">A ready-to-use platform for monitoring your network and investigating incidents.</p>
+<p>It comes with Suricata, Zeek, a dashboard, and case management built in. It's for people who have time to investigate and can get a copy of the network traffic through a "mirror port" on their network equipment.</p>
+<p class="analogia"><b>Where it stops:</b> AI, email alerts, and connections to other systems require the paid version. It runs only on Intel or AMD processors. You can view the source code. The license prohibits selling it as a managed service.</p>
+<ul class="chips"><li>at least 24 GB of memory</li><li>32 GB recommended</li><li>2 network cards</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan cn-su" data-cena="5"><div class="ctl"><span>Rules check traffic as it passes</span><button data-btn="" type="button">Pause</button></div>
+<div class="fx"><span data-at="1">website visit</span><em data-at="1" class="ok">allowed</em></div>
+<div class="fx"><span data-at="2">known attack</span><em data-at="2" class="no">blocked</em></div>
+<div class="fx"><span data-at="3">encrypted content 🔒</span><em data-at="4">can't read</em></div>
+<p class="veredito" data-at="5">It spots what's on its list. It can't read encrypted content.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Free 3</p>
+<h3>Suricata</h3>
+<p class="bom">Spots known attacks on the network and can block them.</p>
+<p>It checks network traffic against a list of attack patterns. When it monitors traffic, it sends alerts. When you put it directly in the traffic path, it can block attacks. It's open source.</p>
+<p class="analogia"><b>Where it stops:</b> It can't read encrypted traffic, such as traffic from websites with a padlock icon. It can't see inside computers and has no dashboard of its own. If it fails in blocking mode, it blocks any traffic it couldn't check by default.</p>
+<ul class="chips"><li>needs access to network traffic</li><li>produces logs</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan cn-ze" data-cena="6"><div class="ctl"><span>The network log (another example)</span><button data-btn="" type="button">Pause</button></div>
+<ol class="diario"><li data-at="1">14:02 Store opened a website</li><li data-at="2">14:20 Stockroom checked email</li><li data-at="3">15:11 Register sent 2 GB outside the network</li><li data-at="4">15:40 Store contacted a new address</li></ol>
+<p class="nota" data-at="5">Times it blocked traffic: 0</p>
+<p class="veredito" data-at="6">It records what happened. Someone else takes action.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Free 4</p>
+<h3>Zeek</h3>
+<p class="bom">Keeps a log of what passes through the network.</p>
+<p>After an attack, you want to know "Where did they get in, and what did they take?" Zeek records who connected to whom, when, and which service they used. It's open source and widely used at universities and research centers.</p>
+<p class="analogia"><b>Where it stops:</b> It only monitors traffic. The Zeek project recommends Suricata for spotting attacks based on a list of known patterns. You'll need a dashboard and someone to review the log.</p>
+<ul class="chips"><li>needs access to network traffic</li><li>for people who investigate incidents</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan cn-sh" data-cena="5"><div class="ctl"><span>An alert starts a workflow</span><button data-btn="" type="button">Pause</button></div>
+<div class="trilho"><i data-at="1">Wazuh alert</i><i data-at="2">Gathers evidence</i><i class="hum" data-at="3">You approve</i><i data-at="4">Isolates the computer</i></div>
+<p class="veredito" data-at="5">The workflow starts when an alert comes in.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Free 5</p>
+<h3>Shuffle</h3>
+<p class="bom">Uses an alert from one tool to trigger an action in another.</p>
+<p>You design the workflow. When an alert comes in, the workflow gathers evidence, asks for approval, and takes action. You can use AI on your own computer with Ollama, a program that runs AI models locally. You can also use AI in the cloud. It's open source.</p>
+<p class="analogia"><b>Where it stops:</b> It relies on other tools to detect threats. A poorly designed workflow repeats mistakes faster. If you use Shuffle's cloud AI, the prompt leaves your network.</p>
+<ul class="chips"><li>testing: 4 GB of memory</li><li>everyday use: 8 GB or more</li><li>the second step</li></ul>
+</div>
+</article>
+
+<article class="jeito-l">
+<div class="scan cn-xs" data-cena="5"><div class="ctl"><span>What the minimum data volume costs</span><button data-btn="" type="button">Pause</button></div>
+<div class="conta"><p data-at="1"><b>100 GB</b> of data per day, minimum</p><p data-at="2">× <b>US$400</b> per GB of daily data (list price)</p><p class="tot" data-at="3">= <b>US$40,000</b></p></div>
+<p class="nota" data-at="4">Plus US$60 to US$140 per employee, depending on the plan.</p>
+<p class="veredito" data-at="5">We used list prices for this calculation. The document doesn't specify the billing period.</p>
+</div>
+<div class="jl-txt">
+<p class="num">Paid</p>
+<h3>Cortex XSIAM</h3>
+<p class="bom">Brings everything together on one platform with AI agents.</p>
+<p>Palo Alto Networks makes it. You can monitor computers, networks, and cloud systems, then investigate and respond from one screen. The company markets it as an "autonomous SOC," and its documentation says sensitive actions pause for an analyst's approval.</p>
+<p class="analogia"><b>Where it stops:</b> Contracts start at 100 GB of data per day, a volume typical of large companies. The feature that lets an agent respond to an alert on its own is still in preview and is off by default.</p>
+<ul class="chips"><li>pricing by quote</li><li>for organizations with the budget and data volume</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Wazuh</th><th>Security Onion</th><th>Suricata</th><th>Zeek</th><th>Shuffle</th><th>Cortex XSIAM</th></tr></thead>
+<tbody>
+<tr><th>Monitors activity inside computers</th><td>yes</td><td>yes</td><td>no</td><td>no</td><td>no</td><td>yes</td></tr>
+<tr><th>Monitors the network</th><td>no</td><td>yes</td><td>yes</td><td>yes</td><td>no</td><td>yes</td></tr>
+<tr><th>Blocks threats if enabled</th><td>yes</td><td>no</td><td>yes</td><td>no</td><td>partly</td><td>yes</td></tr>
+<tr><th>Has a dashboard</th><td>yes</td><td>yes</td><td>no</td><td>no</td><td>partly</td><td>yes</td></tr>
+<tr><th>Automates actions</th><td>partly</td><td>no</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr>
+<tr><th>AI included</th><td>no</td><td>paid version only</td><td>no</td><td>no</td><td>connect your own</td><td>yes</td></tr>
+<tr><th>License</th><td>open source</td><td>free with restrictions</td><td>open source</td><td>open source</td><td>open source</td><td>paid</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Key questions</p>
+<h2>Three questions before you decide</h2>
+<div class="questao">
+<h3 class="q-tit"><span>1</span>Which tool should I start with?</h3>
+<p class="sub">It depends on how many computers you have, how much memory the monitoring computer has, and how many hours a week someone can spend reviewing alerts. Here’s what the kit suggests for three fictional companies:</p>
+<div class="tres-c">
+<div class="bloco"><h3>15 computers, 2 hours a week</h3><p>A computer with 16 GB of memory. <strong>Start with Wazuh,</strong> after checking the storage and processor and making sure it runs Linux. Add Shuffle once you’ve tuned the alerts.</p></div>
+<div class="bloco"><h3>40 computers, 8 hours a week</h3><p>A computer with an Intel processor, 64 GB of memory, and a copy of the network traffic. <strong>Start with Wazuh, then add Security Onion.</strong> Security Onion includes Suricata and Zeek.</p></div>
+<div class="bloco"><h3>No one to review alerts</h3><p><strong>None of these tools.</strong> Alerts only help if someone reads them. Set aside an hour of someone’s time each week or hire someone to review them.</p></div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> An alarm goes off in an empty house. It makes noise, but nobody comes.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>2</span>Can I let the AI block things on its own?</h3>
+<p class="sub">If an action could interrupt someone’s work, start by requiring approval. The kit simulates 7 fictional events and uses fixed rules to stand in for the AI. The two approaches give different results.</p>
+<figure class="q-img"><img alt="A circuit breaker automatically cuts power to a row of office computers" height="507" loading="lazy" src="../assets/q-automatico.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>Automatic blocking</h3>
+<p>The kit isolates the Server after an attack. It also isolates the Accounting computer during a routine month-end close.</p>
+<p class="medido">1 attack contained, 1 person’s work interrupted unnecessarily.</p>
+</div>
+<div class="bloco">
+<h3>With approval</h3>
+<p>The kit isolates only the Server. For the Accounting computer, it suggests calling the person before taking action.</p>
+<p class="medido">1 attack contained, no unnecessary interruptions.</p>
+</div>
+</div>
+<p class="mut">Both approaches missed the attack in Sales because no rule covered it. Approval can prevent unnecessary interruptions. It only helps with events the tool detects.</p>
+<p class="analogia"><b>Like in everyday life:</b> A security guard locks the building at every noise. That can keep thieves out and trap residents inside.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span>3</span>Can a free setup with local AI replace a paid platform?</h3>
+<p class="sub">It can replace some features. You save on licensing and still pay for setup, hardware, and ongoing monitoring.</p>
+<figure class="q-img"><img alt="A compact server inside a glass safe" height="507" loading="lazy" src="../assets/q-local.jpg" width="760"/></figure>
+<div class="duas">
+<div class="bloco">
+<h3>What you can do</h3>
+<ul class="lista sim">
+<li><div><strong>Use AI to read logs and keep the data local</strong><span>The official Wazuh blog shows how to do this with Ollama and a model that runs on a computer with 16 GB of memory.</span></div></li>
+<li><div><strong>Summarize and investigate faster</strong><span>The AI pulls together information from different places. In the blog’s example, the analyst makes the final decision.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What’s missing</h3>
+<ul class="lista">
+<li><div><strong>Ready-to-use setup</strong><span>The published guides cover Wazuh 4.12 and 4.14. We found no guide for 5.0 and haven’t tested that version.</span></div></li>
+<li><div><strong>Phone support</strong><span>The free version relies on community support. You can pay for a support contract.</span></div></li>
+<li><div><strong>Reliable log readings</strong><span>The AI can misread a log entry. Always ask for the evidence, including the time and which computer it came from.</span></div></li>
+</ul>
+</div>
+</div>
+<p class="analogia"><b>Like in everyday life:</b> You build a car with good parts. It runs, and you’re the mechanic.</p>
+</div>
+</div></section>
+
+<!-- SEM-IA: o kit é um programa local em Python, sem chamada de IA nem de API; a simulação usa regras fixas e eventos fictícios -->
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Before you install</p>
+<h2>What you need and what the kit doesn’t promise</h2>
+<div class="duas">
+<div class="bloco">
+<h3>What you need</h3>
+<ul class="lista sim">
+<li><div><strong>A computer with Python 3.10 or later.</strong><span>Python is the language the kit uses. It usually comes with Linux. On Mac or Windows, your AI can install it with your permission. Tested on Linux on December 22, 2026.</span></div></li>
+<li><div><strong>Claude Code or Codex for the easiest setup.</strong><span>These AI tools can edit files and run programs on your computer with your permission. They use your subscription.</span></div></li>
+<li><div><strong>A few details about your company.</strong><span>How many computers you have, how much memory the computer doing the monitoring has, and how many hours a week someone can spend reviewing alerts. Your AI can help you fill in the gaps.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>What the kit doesn’t promise</h3>
+<ul class="lista">
+<li><div><strong>Protection for your company.</strong><span>The kit helps you choose a tool. The tool you install does the monitoring.</span></div></li>
+<li><div><strong>Lab testing of the tools.</strong><span>The comparison is based on official documentation. We ran only the simulation ourselves.</span></div></li>
+<li><div><strong>A way to skip the basics.</strong><span>Backups, system updates, and two-step verification come before any tool listed here.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">In practice</p>
+<h2>To get started, paste this prompt into your AI</h2>
+<ol class="tres">
+<li><p>Open Claude Code or Codex in a folder of your own.</p></li>
+<li><p>Paste the prompt. The AI reads the kit and explains the six tools in plain language.</p></li>
+<li><p>Answer a few questions about your company. You’ll see where to start and why each tool was recommended.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>This text is for the AI. You can just copy it.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+</div>
+<pre id="pedidoTxt">Read the https://github.com/inematds/defesa-com-ia repository, including the README and the defesa folder. Explain in plain language what each of the six security tools does and what its limits are. Ask for my approval before installing or changing anything. Once I approve, download the kit to a folder of my own, run the tests, and show me that they passed. Then ask me these questions one at a time. How many computers does the company have? How much memory does the computer that will monitor them have? Does it have an Intel/AMD or ARM processor? How many hours a week can someone spend reviewing alerts? Do we have a copy of our network traffic? Is there a budget for a paid platform? If there’s a budget, also ask how many GB of security data we generate per day. If I don’t know an answer, show me how to find it. Use my answers to run the kit’s recommendation tool. Explain where to start, what to add later, and which tools aren’t a good fit right now. Check with me that the computer meets the recommended tool’s processor, storage, and operating system requirements. Run the simulation in both modes, automatic and with approval. Show me who was wrongly blocked and which attack went undetected. Finally, open the recommended tool’s official documentation, check whether the requirements have changed, and work with me on a step-by-step installation plan. Wait for my approval before installing anything.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Just want to see how it works?</h3><p class="mut">Read about <a href="#jeitos">the six tools</a> and check the table. That’s enough to decide what to discuss next.</p></div>
+<div class="bloco"><h3>Where can you download it?</h3><p class="mut">The kit comes as a folder of files. You can download it from <a href="https://github.com/inematds/defesa-com-ia" target="_blank" rel="noopener">github.com/inematds/defesa-com-ia</a>.</p></div>
+<div class="bloco"><h3>Are you technical?</h3><p class="mut">You’ll find the commands, files, and all the sources in the <a href="https://github.com/inematds/defesa-com-ia/blob/main/README.en.md" target="_blank" rel="noopener">README</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Videos</p>
+<h2>See the project in action</h2>
+
+
+
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+
+
+<!-- VIDEOS:FIM -->
+</div></section>
+
+
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Measured</p>
+<h2>Verified with tests and sources</h2>
+<div class="numeros">
+<div class="numero"><b>21 out of 21</b><span>automated tests for the kit passed on December 22, 2026. They covered how the kit chooses tools based on memory limits, how it runs simulations, and the data it uses about each tool.</span></div>
+<div class="numero"><b>8 GB</b><span>of memory lets Wazuh monitor up to 25 computers and keep 90 days of history (Wazuh documentation).</span></div>
+<div class="numero"><b>24 GB</b><span>of memory is the minimum for running Security Onion in production on a single machine (Security Onion documentation).</span></div>
+<div class="numero"><b>100 GB per day</b><span>is the minimum data volume you can purchase for Cortex XSIAM (Palo Alto Networks documentation).</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Sources checked on December 22, 2026: <a href="https://documentation.wazuh.com/current/quickstart.html" target="_blank" rel="noopener">Wazuh</a>, <a href="https://docs.securityonion.net/en/3/main/hardware/" target="_blank" rel="noopener">Security Onion</a>, <a href="https://docs.suricata.io/en/latest/what-is-suricata.html" target="_blank" rel="noopener">Suricata</a>, <a href="https://docs.zeek.org/en/master/about.html" target="_blank" rel="noopener">Zeek</a>, <a href="https://github.com/Shuffle/Shuffle" target="_blank" rel="noopener">Shuffle</a>, <a href="https://cortex-docs.paloaltonetworks.com/cortex-xsiam/learn-about-cortex-xsiam/cortex-xsiam-product-licenses" target="_blank" rel="noopener">Cortex XSIAM</a>, and the <a href="https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92331/914641640111043-pricing-document-2026-01-22-1053.pdf" target="_blank" rel="noopener">UK government's public price list</a> (January 22, 2026). This guide is independent of the vendors.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Questions</p>
+<h2>Questions before you get started</h2>
+<div class="faq">
+<details><summary>Do I need to know how to code?</summary><p>No. Your AI runs the kit and explains the results. If you install the tools later, it helps to have someone who knows Linux.</p></details>
+<details><summary>Does it cost anything?</summary><p>The kit is free. The five tools have no license fees for your own use, but you’ll need a computer, disk space, and someone’s time.</p></details>
+<details><summary>Does it work on Windows?</summary><p>The kit works wherever Python is available, but we’ve only tested it on Linux. Wazuh’s central server needs Linux and can monitor Windows computers.</p></details>
+<details><summary>Does this replace antivirus software?</summary><p>No. Antivirus software blocks known malware on each computer. These tools show what’s happening across all your computers.</p></details>
+<details><summary>Does my data go anywhere?</summary><p>The kit runs on your computer without using the internet. Your AI, Claude or Codex, reads what you send it, so don’t paste passwords or logs containing customer data.</p></details>
+<details><summary>What if I’ve already been attacked?</summary><p>This kit is not for emergencies. Disconnect the affected computer from the network, leave everything on it intact, and call a specialist.</p></details>
+</div>
+</div></div></section>
+
+
+
+<section class="fecho"><div class="wrap">
+<h2>Would you let AI shut down a computer at your company without asking?</h2>
+<p>The Defense with AI guide and kit are free to use online at inema.club.</p>
+<div class="cta"><a class="btn" href="#comecar">Copy the prompt and get started</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>AI Defense · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/defesa-com-ia" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Light theme", "temaEscuro": "Dark theme", "copiado": "Copied", "avisoCopiado": "Prompt copied.", "selecione": "Select the text and copy", "pausar": "Pause", "repetir": "Replay"};
+(function(){
+  var K='defesa-com-ia-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
