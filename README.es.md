@@ -12,6 +12,8 @@ Un kit gratuito para quienes se ocupan de los equipos informáticos de una empre
 
 Guía completa (página de inicio + instrucciones paso a paso) en **https://inematds.github.io/defesa-com-ia/guia/es/**
 
+🎬 Vídeo: https://www.youtube.com/shorts/PZtDbInJccQ (Short, 43 s, en portugués: en la simulación del kit, el bloqueo automático dejó a contabilidad fuera de servicio por error)
+
 ## Para empezar: pega esta solicitud en tu IA
 
 Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente.

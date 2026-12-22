@@ -12,6 +12,8 @@ A free kit for anyone who manages a company's computers without a security team.
 
 Read the full guide (landing page and walkthrough) at **https://inematds.github.io/defesa-com-ia/guia/en/**
 
+🎬 Video: https://www.youtube.com/shorts/PZtDbInJccQ (Short, 43 s, in Portuguese: in the kit's simulation, automatic blocking took accounting offline by mistake)
+
 ## Get started by pasting this prompt into your AI assistant
 
 Open Claude Code or Codex in a folder of your own and paste:
