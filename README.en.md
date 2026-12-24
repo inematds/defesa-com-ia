@@ -14,6 +14,8 @@ Read the full guide (landing page and walkthrough) at **https://inematds.github.
 
 🎬 Video: https://www.youtube.com/shorts/PZtDbInJccQ (Short, 43 s, in Portuguese: in the kit's simulation, automatic blocking took accounting offline by mistake)
 
+🎬 Video: https://www.youtube.com/watch?v=dIPr1GVMpj0 (4 min 9 s, in Portuguese: build a defense where the AI proposes and you approve, with the limits of each tool)
+
 ## Get started by pasting this prompt into your AI assistant
 
 Open Claude Code or Codex in a folder of your own and paste:

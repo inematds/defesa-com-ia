@@ -14,6 +14,8 @@ Guía completa (página de inicio + instrucciones paso a paso) en **https://inem
 
 🎬 Vídeo: https://www.youtube.com/shorts/PZtDbInJccQ (Short, 43 s, en portugués: en la simulación del kit, el bloqueo automático dejó a contabilidad fuera de servicio por error)
 
+🎬 Vídeo: https://www.youtube.com/watch?v=dIPr1GVMpj0 (4 min 9 s, en portugués: monta la defensa en la que la IA propone y tú apruebas, con el límite de cada herramienta)
+
 ## Para empezar: pega esta solicitud en tu IA
 
 Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente.

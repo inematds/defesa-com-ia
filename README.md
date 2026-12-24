@@ -14,6 +14,8 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/defesa-com
 
 🎬 Vídeo: https://www.youtube.com/shorts/PZtDbInJccQ (Short, 43 s: na simulação do kit, o bloqueio automático parou a contabilidade por engano)
 
+🎬 Vídeo: https://www.youtube.com/watch?v=dIPr1GVMpj0 (4 min 9 s: monte a defesa em que a IA propõe e você aprova, com o limite de cada ferramenta)
+
 ## Para começar: cole este pedido na sua IA
 
 Abra o Claude Code ou o Codex numa pasta sua e cole:
