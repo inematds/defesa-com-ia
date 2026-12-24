@@ -35,6 +35,22 @@ Read the repository at https://github.com/inematds/defesa-com-ia (the README and
 
 Palo Alto provides Cortex XSIAM pricing by quote. A [public UK government price list](https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92331/914641640111043-pricing-document-2026-01-22-1053.pdf) (22/01/2026) lists US$ 400 per GB of daily data and US$ 60 to US$ 140 per employee, depending on the plan. The line item gives no billing period for the per-GB price. This project is independent of the vendors. We based the comparison on their documentation and did not install the tools.
 
+## What’s in the kit
+
+This kit helps you decide which security tool to start with at your company and see where each one falls short before you install anything or pay for it. Here’s what you get:
+
+**The main pieces**
+
+- **[Comparison table](defesa/__main__.py)**: shows what six tools cover side by side: computer monitoring, network monitoring, blocking, dashboards, automation, and AI.
+- **[Tool profiles](defesa/opcoes.json)**: shows what each tool does, its license, its published minimum requirements, where it falls short, and links to the sources.
+- **[Help choosing](defesa/escolhe.py)**: uses your company size, available memory, and time to tell you where to start, what to add, and which tools don’t fit your needs.
+- **[Attack simulation](defesa/simula.py)**: compares an automatic action with one that requires simulated human approval, using fixed rules to play the role of the AI.
+
+**What’s included**
+
+- **[Seven fictional events](defesa/eventos.jsonl)**: feeds the simulation with logins, incorrect passwords, and file changes using entirely fictional data.
+- **[21 automated tests](tests/test_defesa.py)**: checks that the comparison table, tool recommendations, and attack simulation work as expected.
+
 ---
 
 ## Technical setup

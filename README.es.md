@@ -35,6 +35,22 @@ Lee el repositorio https://github.com/inematds/defesa-com-ia (el README y la car
 
 Palo Alto ofrece Cortex XSIAM mediante presupuestos personalizados. Una [lista pública del Gobierno británico](https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92331/914641640111043-pricing-document-2026-01-22-1053.pdf) (22/01/2026) indica US$ 400 por GB diario y entre US$ 60 y US$ 140 por empleado, según el plan. En esa línea, el documento no indica a qué período corresponde el precio por GB. Este proyecto es independiente de los fabricantes. La comparación se basa en la documentación y se hizo sin instalar las herramientas.
 
+## Qué incluye el kit
+
+Este kit te ayuda a decidir con qué herramienta de defensa empezar en tu empresa, conociendo los límites de cada una antes de instalarla o pagar por ella. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Tabla de comparación](defesa/__main__.py)**: muestra lado a lado qué cubren seis herramientas en computadoras, red, bloqueo, panel, automatización e IA.
+- **[Ficha de cada herramienta](defesa/opcoes.json)**: muestra qué hace cada herramienta, cuál es su licencia, cuáles son los requisitos mínimos publicados, cuáles son sus límites y dónde consultar las fuentes.
+- **[Elección para tu caso](defesa/escolhe.py)**: toma en cuenta el tamaño de tu empresa, la memoria disponible y las horas que puedes dedicarle, y te dice por dónde empezar, qué agregar y qué opciones no te sirven por ahora.
+- **[Simulación de un ataque](defesa/simula.py)**: compara una acción automática con otra que requiere la aprobación simulada de una persona. Un conjunto de reglas fijas hace el papel de la IA.
+
+**Qué más incluye**
+
+- **[Siete eventos ficticios](defesa/eventos.jsonl)**: alimentan la simulación con accesos, intentos con contraseñas incorrectas y archivos modificados, sin usar datos reales.
+- **[21 pruebas automatizadas](tests/test_defesa.py)**: verifican que la comparación, la elección y la simulación del kit funcionen como se espera.
+
 ---
 
 ## Instalación técnica
