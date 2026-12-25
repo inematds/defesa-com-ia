@@ -37,6 +37,13 @@ Read the repository at https://github.com/inematds/defesa-com-ia (the README and
 
 Palo Alto provides Cortex XSIAM pricing by quote. A [public UK government price list](https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92331/914641640111043-pricing-document-2026-01-22-1053.pdf) (22/01/2026) lists US$ 400 per GB of daily data and US$ 60 to US$ 140 per employee, depending on the plan. The line item gives no billing period for the per-GB price. This project is independent of the vendors. We based the comparison on their documentation and did not install the tools.
 
+## How much it costs
+
+The guide and the kit are free, and the kit's programs run with no usage charges. For the easiest setup, you use your Claude Code or Codex subscription. If you install a tool later, plan for the hardware it needs. Cortex XSIAM is a paid product, priced by quote.
+
+- **🧠 AI:** Reads the kit, explains the six tools, asks the questions that help you choose, and comments on the result. This uses your plan's limit.
+- **⚙️ Software, no AI:** The comparison, limits, choice, simulation, and tests run in Python on your computer, with no internet and no AI usage.
+
 ## What’s in the kit
 
 This kit helps you decide which security tool to start with at your company and see where each one falls short before you install anything or pay for it. Here’s what you get:

@@ -37,6 +37,13 @@ Lee el repositorio https://github.com/inematds/defesa-com-ia (el README y la car
 
 Palo Alto ofrece Cortex XSIAM mediante presupuestos personalizados. Una [lista pública del Gobierno británico](https://assets.applytosupply.digitalmarketplace.service.gov.uk/g-cloud-15/documents/92331/914641640111043-pricing-document-2026-01-22-1053.pdf) (22/01/2026) indica US$ 400 por GB diario y entre US$ 60 y US$ 140 por empleado, según el plan. En esa línea, el documento no indica a qué período corresponde el precio por GB. Este proyecto es independiente de los fabricantes. La comparación se basa en la documentación y se hizo sin instalar las herramientas.
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos, y los programas del kit se ejecutan sin cobro por uso. En la forma más fácil, usas tu suscripción de Claude Code o de Codex. Si después vas a instalar una herramienta, ten en cuenta la computadora que requiere. Cortex XSIAM es de pago, con cotización.
+
+- **🧠 IA:** Lee el kit, explica las seis herramientas, hace las preguntas de la elección y comenta el resultado. Eso consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** La comparación, los límites, la elección, la simulación y las pruebas se ejecutan en Python en tu computadora, sin internet y sin consumir IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a decidir con qué herramienta de defensa empezar en tu empresa, conociendo los límites de cada una antes de instalarla o pagar por ella. Para eso, recibes lo siguiente:
